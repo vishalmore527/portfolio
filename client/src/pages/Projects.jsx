@@ -1,31 +1,57 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import api from "../services/api";
+import ProjectCard from "../components/ProjectCard";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Projects() {
+  usePageTitle("Projects");
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     api.get("/projects")
       .then((res) => setProjects(res.data))
-      .catch(() => setError("Could not load projects"))
+      .catch(() => setError("Could not load projects. The server may be waking up, try again in a moment."))
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Loading...</p>;
+  const techs = useMemo(
+    () => ["All", ...new Set(projects.flatMap((p) => p.techStack || []))],
+    [projects]
+  );
+
+  const visible =
+    filter === "All"
+      ? projects
+      : projects.filter((p) => (p.techStack || []).includes(filter));
+
+  if (loading) return <p>Loading projects... (the server may take up to a minute to wake)</p>;
   if (error) return <p>{error}</p>;
 
   return (
-    <div className="grid">
-      {projects.map((p) => (
-        <div key={p._id} className="card">
-          <h3>{p.title}</h3>
-          <p>{p.description}</p>
-          <small>{p.techStack.join(" · ")}</small>
-          {p.githubUrl && <a href={p.githubUrl}>GitHub</a>}
+    <section>
+      <h1>Projects</h1>
+      {techs.length > 1 && (
+        <div className="filters">
+          {techs.map((t) => (
+            <button
+              key={t}
+              className={t === filter ? "filter active" : "filter"}
+              onClick={() => setFilter(t)}
+            >
+              {t}
+            </button>
+          ))}
         </div>
-      ))}
-    </div>
+      )}
+      {visible.length === 0 && <p>No projects yet.</p>}
+      <div className="project-grid">
+        {visible.map((p) => (
+          <ProjectCard key={p._id} project={p} />
+        ))}
+      </div>
+    </section>
   );
 }

@@ -1,3 +1,4 @@
+import About from "../hooks/About";
 const skills = ["JavaScript", "React", "Node.js", "Express", "MongoDB", "Git", "HTML & CSS"];
 
 export default function About() {
