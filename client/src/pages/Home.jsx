@@ -4,6 +4,9 @@ import api from "../services/api";
 import ProjectCard from "../components/ProjectCard";
 import usePageTitle from "../hooks/usePageTitle";
 
+const PHOTO_URL = ""; // will come from the admin panel later
+const SKILLS = ["React", "Node.js", "Express", "MongoDB", "REST APIs", "Git"];
+
 export default function Home() {
   usePageTitle("");
   const [featured, setFeatured] = useState([]);
@@ -20,23 +23,52 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <p className="eyebrow">Hi, I'm</p>
-        <h1>Vishal</h1>
-        <h2>Computer Engineering student & web developer</h2>
-        <p className="lead">
-          I build full-stack web apps with React, Node.js, Express and MongoDB.
-        </p>
-        <div className="buttons">
-          <Link to="/projects" className="btn">View Projects</Link>
-          <Link to="/contact" className="btn btn-outline">Contact Me</Link>
-          <a href="/resume.pdf" className="btn btn-outline" download>Resume</a>
+      <section className="hero-grid">
+        <div className="hero-card">
+          <div className="hero-top">
+            <div className="hero-titles">
+              <h1>I AM A WEB DEVELOPER</h1>
+              <h2>A COMPUTER ENGINEERING STUDENT</h2>
+              <h3>&amp; A BUILDER</h3>
+            </div>
+            <Link to="/contact" className="quote">
+              <span className="quote-icon">↗</span>
+              <span>LET'S TALK</span>
+            </Link>
+          </div>
+
+          <p className="hero-text">
+            I build full-stack web apps with React, Node.js, Express and MongoDB.
+            I like turning ideas into clean, working products and learning something new with every project.
+          </p>
+
+          <div className="buttons">
+            <Link to="/projects" className="btn">View Projects</Link>
+            <a href="/resume.pdf" className="btn btn-outline" download>Resume</a>
+          </div>
+
+          <div className="tagline">
+            {SKILLS.map((s, i) => (
+              <span key={s} className="tagline-item">
+                {i > 0 && <span className="dot" />}
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="hero-photo">
+          {PHOTO_URL ? (
+            <img src={PHOTO_URL} alt="Vishal More" />
+          ) : (
+            <div className="photo-placeholder"><span>VM</span></div>
+          )}
         </div>
       </section>
 
       {featured.length > 0 && (
         <section>
-          <h2>Featured Projects</h2>
+          <h2 className="section-title">Featured Projects</h2>
           <div className="project-grid">
             {featured.map((p) => (
               <ProjectCard key={p._id} project={p} />

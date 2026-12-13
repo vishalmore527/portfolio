@@ -1,8 +1,11 @@
-import About from "../hooks/About";
+import usePageTitle from "../hooks/usePageTitle";
+
 const skills = ["JavaScript", "React", "Node.js", "Express", "MongoDB", "Git", "HTML & CSS"];
 
 export default function About() {
+  usePageTitle("About");
   return (
+    // ...the rest stays the same
     <section>
       <h1>About Me</h1>
       <p>

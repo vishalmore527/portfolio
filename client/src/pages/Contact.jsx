@@ -1,8 +1,10 @@
-import Contact from "../hooks/Contact";
 import { useState } from "react";
 import api from "../services/api";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Contact() {
+  usePageTitle("Contact");
+  // ...the rest stays the same
   const [form, setForm] = useState({ name: "", email: "", subject: "", body: "" });
   const [status, setStatus] = useState("");
 

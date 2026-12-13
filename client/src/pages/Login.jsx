@@ -1,12 +1,13 @@
-import Login from "../hooks/Login";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Login() {
+  usePageTitle("Login");
   const { login } = useAuth();
   const navigate = useNavigate();
+  // ...the rest of your component stays the same
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
