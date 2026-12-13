@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import api from "../services/api";
-import ProjectCard from "../components/ProjectCard";
+import ProjectRow from "../components/ProjectRow";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Projects() {
@@ -47,9 +47,9 @@ export default function Projects() {
         </div>
       )}
       {visible.length === 0 && <p>No projects yet.</p>}
-      <div className="project-grid">
-        {visible.map((p) => (
-          <ProjectCard key={p._id} project={p} />
+      <div className="project-rows">
+        {visible.map((p, i) => (
+          <ProjectRow key={p._id} project={p} reverse={i % 2 === 1} />
         ))}
       </div>
     </section>

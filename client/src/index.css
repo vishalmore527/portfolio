@@ -154,3 +154,44 @@ form label input { width: auto; }
   .hero-photo { min-height: 260px; }
   .hero-titles h1, .hero-titles h2, .hero-titles h3 { font-size: 1.6rem; }
 }
+/* Project rows */
+.project-rows { display: flex; flex-direction: column; gap: 20px; margin-top: 1rem; }
+.project-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+.project-row.reverse .pr-gallery { order: -1; }
+
+.pr-card {
+  background: rgba(33, 23, 32, 0.88); border: 1px solid var(--border); border-radius: 16px;
+  padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+}
+.pr-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.pr-title {
+  margin: 0; font-size: 1.5rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em;
+  background: linear-gradient(150deg, #fff 30%, var(--pink) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pr-actions { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.action { display: flex; align-items: center; gap: .6rem; color: var(--text); text-transform: uppercase; font-weight: 500; font-size: .9rem; }
+.action-icon {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--muted);
+  display: grid; place-items: center; transition: background .2s, border-color .2s;
+}
+.action:hover .action-icon { background: var(--grad); border-color: transparent; }
+.pr-desc { color: var(--muted); font-size: 1.05rem; flex: 1; }
+.pr-tags { justify-content: flex-end; }
+
+.pr-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 20px; flex: 1; }
+.shot { position: relative; border-radius: 16px; overflow: hidden; min-height: 220px; background: var(--bg); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); transition: opacity .25s; }
+.shot:hover::after { opacity: 0; }
+.shot-empty { display: grid; place-items: center; background: linear-gradient(145deg, var(--plum), var(--bg)); }
+.shot-empty::after { display: none; }
+.shot-empty span {
+  font-family: "Roboto Mono", monospace; font-size: 3.5rem; font-weight: 500;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+@media (max-width: 860px) {
+  .project-row { grid-template-columns: 1fr; }
+  .project-row.reverse .pr-gallery { order: 0; }
+}

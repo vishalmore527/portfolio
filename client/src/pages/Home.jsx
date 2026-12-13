@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import api from "../services/api";
 import ProjectCard from "../components/ProjectCard";
 import usePageTitle from "../hooks/usePageTitle";
+import ProjectRow from "../components/ProjectRow";
 
 const PHOTO_URL = ""; // will come from the admin panel later
 const SKILLS = ["React", "Node.js", "Express", "MongoDB", "REST APIs", "Git"];
@@ -69,9 +70,9 @@ export default function Home() {
       {featured.length > 0 && (
         <section>
           <h2 className="section-title">Featured Projects</h2>
-          <div className="project-grid">
-            {featured.map((p) => (
-              <ProjectCard key={p._id} project={p} />
+         <div className="project-rows">
+            {featured.map((p, i) => (
+              <ProjectRow key={p._id} project={p} reverse={i % 2 === 1} />
             ))}
           </div>
           <p style={{ marginTop: "1rem" }}>

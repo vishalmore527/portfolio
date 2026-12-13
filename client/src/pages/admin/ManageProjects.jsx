@@ -10,6 +10,7 @@ const emptyForm = {
   liveUrl: "",
   imageUrl: "",
   featured: false,
+  images: "",
 };
 
 export default function ManageProjects() {
@@ -35,10 +36,8 @@ export default function ManageProjects() {
     setStatus("");
     const payload = {
       ...form,
-      techStack: form.techStack
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
+      techStack: form.techStack.split(",").map((t) => t.trim()).filter(Boolean),
+      images: form.images.split(",").map((t) => t.trim()).filter(Boolean),
     };
     try {
       if (editingId) {
@@ -66,6 +65,7 @@ export default function ManageProjects() {
       liveUrl: p.liveUrl || "",
       imageUrl: p.imageUrl || "",
       featured: !!p.featured,
+      images: (p.images || []).join(", "),
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -93,6 +93,7 @@ export default function ManageProjects() {
         <input name="githubUrl" placeholder="GitHub URL" value={form.githubUrl} onChange={handleChange} />
         <input name="liveUrl" placeholder="Live URL" value={form.liveUrl} onChange={handleChange} />
         <input name="imageUrl" placeholder="Image URL" value={form.imageUrl} onChange={handleChange} />
+        <input name="images" placeholder="Screenshot URLs (comma separated, max 2 shown)" value={form.images} onChange={handleChange} />
         <label>
           <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} /> Featured
         </label>
