@@ -8,6 +8,8 @@ import rateLimit from "express-rate-limit";
 import projectRoutes from "./routes/projects.js";
 import contactRoutes from "./routes/contact.js";
 import authRoutes from "./routes/auth.js";
+import uploadRoutes from "./routes/upload.js";
+import settingsRoutes from "./routes/settings.js";
 
 dotenv.config();
 const app = express();
@@ -44,6 +46,8 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/auth", authRoutes);
 
+app.use("/api/upload", uploadRoutes);
+app.use("/api/settings", settingsRoutes);
 // 404 and error handlers
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 app.use((err, req, res, next) => {

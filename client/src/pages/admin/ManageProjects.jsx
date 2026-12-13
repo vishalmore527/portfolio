@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../services/api";
+import { uploadFile } from "../../services/upload";
+import { optimize } from "../../utils/cloudinary";
+
+const MAX_IMAGES = 4;
 
 const emptyForm = {
   title: "",
@@ -8,9 +12,8 @@ const emptyForm = {
   techStack: "",
   githubUrl: "",
   liveUrl: "",
-  imageUrl: "",
+  images: [],
   featured: false,
-  images: "",
 };
 
 export default function ManageProjects() {
@@ -18,9 +21,9 @@ export default function ManageProjects() {
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [status, setStatus] = useState("");
+  const [uploading, setUploading] = useState(false);
 
-  const load = () =>
-    api.get("/projects").then((res) => setProjects(res.data));
+  const load = () => api.get("/projects").then((res) => setProjects(res.data));
 
   useEffect(() => {
     load();
@@ -31,13 +34,47 @@ export default function ManageProjects() {
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   };
 
+  const handleFiles = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    const room = MAX_IMAGES - form.images.length;
+    if (room <= 0) {
+      setStatus(`Maximum ${MAX_IMAGES} screenshots per project`);
+      return;
+    }
+    setUploading(true);
+    setStatus("Uploading...");
+    try {
+      const urls = [];
+      for (const f of files.slice(0, room)) urls.push(await uploadFile(f));
+      setForm((prev) => ({ ...prev, images: [...prev.images, ...urls] }));
+      setStatus("Uploaded. Click the save button to store the project.");
+    } catch (err) {
+      setStatus(err.response?.data?.message || "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const removeImage = (url) =>
+    setForm((prev) => ({ ...prev, images: prev.images.filter((u) => u !== url) }));
+
+  const makeFirst = (url) =>
+    setForm((prev) => ({ ...prev, images: [url, ...prev.images.filter((u) => u !== url)] }));
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("");
     const payload = {
-      ...form,
+      title: form.title,
+      description: form.description,
+      githubUrl: form.githubUrl,
+      liveUrl: form.liveUrl,
+      featured: form.featured,
       techStack: form.techStack.split(",").map((t) => t.trim()).filter(Boolean),
-      images: form.images.split(",").map((t) => t.trim()).filter(Boolean),
+      images: form.images,
+      imageUrl: "",
     };
     try {
       if (editingId) {
@@ -63,9 +100,9 @@ export default function ManageProjects() {
       techStack: (p.techStack || []).join(", "),
       githubUrl: p.githubUrl || "",
       liveUrl: p.liveUrl || "",
-      imageUrl: p.imageUrl || "",
+      // an old single imageUrl is carried over into the new list
+      images: [...new Set([...(p.images || []), p.imageUrl].filter(Boolean))],
       featured: !!p.featured,
-      images: (p.images || []).join(", "),
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -92,15 +129,30 @@ export default function ManageProjects() {
         <input name="techStack" placeholder="Tech stack (comma separated: React, Node)" value={form.techStack} onChange={handleChange} />
         <input name="githubUrl" placeholder="GitHub URL" value={form.githubUrl} onChange={handleChange} />
         <input name="liveUrl" placeholder="Live URL" value={form.liveUrl} onChange={handleChange} />
-        <input name="imageUrl" placeholder="Image URL" value={form.imageUrl} onChange={handleChange} />
-        <input name="images" placeholder="Screenshot URLs (comma separated, max 2 shown)" value={form.images} onChange={handleChange} />
+
+        <label className="stack">
+          Screenshots (up to {MAX_IMAGES}; the first two appear on the site)
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploading} onChange={handleFiles} />
+        </label>
+        {form.images.length > 0 && (
+          <div className="thumbs">
+            {form.images.map((url, i) => (
+              <div className="thumb" key={url}>
+                <img src={optimize(url, 300)} alt={`Screenshot ${i + 1}`} />
+                <button type="button" className="x" onClick={() => removeImage(url)} aria-label="Remove screenshot">×</button>
+                {i > 0 && (
+                  <button type="button" className="first" onClick={() => makeFirst(url)}>Make first</button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         <label>
           <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} /> Featured
         </label>
-        <button type="submit">{editingId ? "Update" : "Add"} project</button>
-        {editingId && (
-          <button type="button" onClick={cancelEdit}>Cancel</button>
-        )}
+        <button type="submit" disabled={uploading}>{editingId ? "Update" : "Add"} project</button>
+        {editingId && <button type="button" onClick={cancelEdit}>Cancel</button>}
       </form>
       {status && <p>{status}</p>}
 

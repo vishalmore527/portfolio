@@ -4,11 +4,14 @@ import api from "../services/api";
 import ProjectCard from "../components/ProjectCard";
 import usePageTitle from "../hooks/usePageTitle";
 import ProjectRow from "../components/ProjectRow";
+import useSettings from "../hooks/useSettings";
+import { optimize } from "../utils/cloudinary";
 
-const PHOTO_URL = ""; // will come from the admin panel later
+// will come from the admin panel later
 const SKILLS = ["React", "Node.js", "Express", "MongoDB", "REST APIs", "Git"];
 
 export default function Home() {
+  const { photoUrl, resumeUrl } = useSettings();
   usePageTitle("");
   const [featured, setFeatured] = useState([]);
 
@@ -45,7 +48,9 @@ export default function Home() {
 
           <div className="buttons">
             <Link to="/projects" className="btn">View Projects</Link>
-            <a href="/resume.pdf" className="btn btn-outline" download>Resume</a>
+            {resumeUrl && (
+              <a href={resumeUrl} className="btn btn-outline" target="_blank" rel="noreferrer">Resume</a>
+            )}
           </div>
 
           <div className="tagline">
@@ -59,8 +64,8 @@ export default function Home() {
         </div>
 
         <div className="hero-photo">
-          {PHOTO_URL ? (
-            <img src={PHOTO_URL} alt="Vishal More" />
+          {photoUrl ? (
+            <img src={optimize(photoUrl, 900)} alt="Vishal More" />
           ) : (
             <div className="photo-placeholder"><span>VM</span></div>
           )}

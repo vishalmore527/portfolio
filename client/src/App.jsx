@@ -10,6 +10,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/admin/Dashboard";
 import ManageProjects from "./pages/admin/ManageProjects";
 import Messages from "./pages/admin/Messages";
+import SiteSettings from "./pages/admin/SiteSettings";
 
 export default function App() {
   return (
@@ -43,6 +44,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Messages />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/settings"
+              element={
+                <ProtectedRoute>
+                  <SiteSettings />
                 </ProtectedRoute>
               }
             />

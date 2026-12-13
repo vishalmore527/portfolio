@@ -10,6 +10,7 @@ export default function Dashboard() {
       <div className="buttons" style={{ margin: "1.5rem 0" }}>
         <Link to="/admin/projects" className="btn">Manage Projects</Link>
         <Link to="/admin/messages" className="btn btn-outline">Messages</Link>
+        <Link to="/admin/settings" className="btn btn-outline">Site Settings</Link>
         <button className="btn btn-outline" onClick={logout}>Log out</button>
       </div>
     </div>

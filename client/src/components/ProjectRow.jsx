@@ -1,3 +1,4 @@
+import { optimize } from "../utils/cloudinary";
 const isHttp = (u) => /^https?:\/\//i.test(u || "");
 const isImg = (u) => isHttp(u) || (u || "").startsWith("/");
 
@@ -43,7 +44,7 @@ export default function ProjectRow({ project, reverse = false }) {
           {shots.length > 0 ? (
             shots.map((src, i) => (
               <div className="shot" key={src}>
-                <img src={src} alt={`${title} screenshot ${i + 1}`} loading="lazy" />
+                <img src={optimize(src, 900)} alt={`${title} screenshot ${i + 1}`} loading="lazy" />
               </div>
             ))
           ) : (
