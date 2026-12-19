@@ -10,6 +10,7 @@ import contactRoutes from "./routes/contact.js";
 import authRoutes from "./routes/auth.js";
 import uploadRoutes from "./routes/upload.js";
 import settingsRoutes from "./routes/settings.js";
+import certificateRoutes from "./routes/certificates.js";
 
 dotenv.config();
 const app = express();
@@ -48,6 +49,7 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/upload", uploadRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/certificates", certificateRoutes);
 // 404 and error handlers
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 app.use((err, req, res, next) => {

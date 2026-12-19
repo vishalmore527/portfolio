@@ -6,6 +6,7 @@ import usePageTitle from "../hooks/usePageTitle";
 import ProjectRow from "../components/ProjectRow";
 import useSettings from "../hooks/useSettings";
 import { optimize } from "../utils/cloudinary";
+import CertificateCard from "../components/CertificateCard";
 
 // will come from the admin panel later
 const SKILLS = ["React", "Node.js", "Express", "MongoDB", "REST APIs", "Git"];
@@ -22,6 +23,13 @@ export default function Home() {
         const picks = list.filter((p) => p.featured);
         setFeatured((picks.length ? picks : list).slice(0, 3));
       })
+      .catch(() => {});
+  }, []);
+  const [certs, setCerts] = useState([]);
+
+  useEffect(() => {
+    api.get("/certificates")
+      .then((res) => setCerts(res.data.slice(0, 3)))
       .catch(() => {});
   }, []);
 
@@ -82,6 +90,19 @@ export default function Home() {
           </div>
           <p style={{ marginTop: "1rem" }}>
             <Link to="/projects">See all projects →</Link>
+          </p>
+        </section>
+      )}
+      {certs.length > 0 && (
+        <section>
+          <h2 className="section-title">Certificates</h2>
+          <div className="cert-grid">
+            {certs.map((c) => (
+              <CertificateCard key={c._id} cert={c} />
+              ))}
+          </div>
+          <p style={{ marginTop: "1rem" }}>
+            <Link to="/certificates">See all certificates →</Link>
           </p>
         </section>
       )}

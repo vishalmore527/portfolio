@@ -209,3 +209,22 @@ form label input { width: auto; }
 }
 .hint { color: var(--muted); font-size: .9rem; margin: .5rem 0; }
 form label.stack { flex-direction: column; align-items: flex-start; }
+/* Certificates */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 1rem; }
+.cert-card {
+  background: rgba(33, 23, 32, 0.88); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s;
+}
+.cert-card:hover { transform: translateY(-4px); box-shadow: 0 0 28px rgba(255, 61, 127, 0.25); }
+.cert-thumb { height: 170px; background: var(--bg); position: relative; overflow: hidden; }
+.cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cert-fallback {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  font-family: "Roboto Mono", monospace; font-size: 2rem; font-weight: 500;
+  background: linear-gradient(145deg, var(--plum), var(--bg));
+  color: var(--pink);
+}
+.cert-body { padding: 1.1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.cert-body h3 { margin: 0; font-size: 1.1rem; }
+.cert-meta { color: var(--muted); font-size: .9rem; }
+.cert-links { display: flex; gap: 1rem; margin-top: auto; padding-top: .6rem; font-weight: 500; }

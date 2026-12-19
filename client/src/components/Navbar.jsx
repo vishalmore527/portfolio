@@ -10,6 +10,7 @@ export default function Navbar() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/projects">Projects</NavLink>
+            <NavLink to="/certificates">Certificates</NavLink>
           </div>
           <NavLink to="/contact" className="nav-contact">Contact</NavLink>
         </nav>

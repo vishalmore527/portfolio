@@ -11,6 +11,8 @@ import Dashboard from "./pages/admin/Dashboard";
 import ManageProjects from "./pages/admin/ManageProjects";
 import Messages from "./pages/admin/Messages";
 import SiteSettings from "./pages/admin/SiteSettings";
+import Certificates from "./pages/Certificates";
+import ManageCertificates from "./pages/admin/ManageCertificates";
 
 export default function App() {
   return (
@@ -52,6 +54,15 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <SiteSettings />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/certificates" element={<Certificates />} />
+            <Route
+              path="/admin/certificates"
+              element={
+                <ProtectedRoute>
+                  <ManageCertificates />
                 </ProtectedRoute>
               }
             />
